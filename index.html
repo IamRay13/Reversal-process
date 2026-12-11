@@ -536,7 +536,77 @@
                         </div>
                     </button>
 
+  <!-- Button 4 -->
+                    <button class="action-bubble" onclick="copyMessage(this, 4)" aria-label="Copy Confirmation">
+                        <div class="bubble-left">
+                            <span class="bubble-num">04</span>
+                            <span class="bubble-label">Post sa slack: Thanks team, I have emailed the customer for the update</span>
+                        </div>
+                        <div class="bubble-right">
+                            <span class="bubble-hint">Click to copy</span>
+                            <span class="pill-copied">COPIED</span>
+                        </div>
+                    </button>
+<!-- Button 9 -->
+<button class="action-bubble" onclick="copyMessage(this, 9)" aria-label="Copy Voucher Redeemed">
+    <div class="bubble-left">
+        <span class="bubble-num">09</span>
+        <span class="bubble-label">Email the cx that we cannot process reversal because funds has been redeemed</span>
+    </div>
+    <div class="bubble-right">
+        <span class="bubble-hint">Click to copy</span>
+        <span class="pill-copied">COPIED</span>
+    </div>
+</button>
 
+<!-- Button 10 -->
+<button class="action-bubble" onclick="copyMessage(this, 10)" aria-label="Copy PIN Resend Request">
+    <div class="bubble-left">
+        <span class="bubble-num">10</span>
+        <span class="bubble-label">OTT Support - PIN Resend Request</span>
+    </div>
+    <div class="bubble-right">
+        <span class="bubble-hint">Click to copy</span>
+        <span class="pill-copied">COPIED</span>
+    </div>
+</button>
+
+
+<!-- Button 11 -->
+<button class="action-bubble" onclick="copyMessage(this, 11)" aria-label="Copy Follow-up">
+    <div class="bubble-left">
+        <span class="bubble-num">11</span>
+        <span class="bubble-label">OTT Support - Follow-up</span>
+    </div>
+    <div class="bubble-right">
+        <span class="bubble-hint">Click to copy</span>
+        <span class="pill-copied">COPIED</span>
+    </div>
+</button>
+
+<!-- Button 12 -->
+<button class="action-bubble" onclick="copyMessage(this, 12)" aria-label="Copy Team Appreciation">
+    <div class="bubble-left">
+        <span class="bubble-num">12</span>
+        <span class="bubble-label">Thanks the OTT Support for resending the PIN or reversing the funds</span>
+    </div>
+    <div class="bubble-right">
+        <span class="bubble-hint">Click to copy</span>
+        <span class="pill-copied">COPIED</span>
+    </div>
+</button>
+
+<!-- Button 13 -->
+<button class="action-bubble" onclick="copyMessage(this, 13)" aria-label="Copy PIN Resend Update">
+    <div class="bubble-left">
+        <span class="bubble-num">13</span>
+        <span class="bubble-label">Customer Update - PIN Resend Submitted</span>
+    </div>
+    <div class="bubble-right">
+        <span class="bubble-hint">Click to copy</span>
+        <span class="pill-copied">COPIED</span>
+    </div>
+</button>
 
                 </div>
             </section>
@@ -553,7 +623,18 @@
 5: `Hi Team, T @Fred, brrs @Jaykee @Rei. The customer reached out requesting to have the funds reversed back to their Easybet account. The customer has already contacted OTT Support regarding this matter. Please advise, thank you.`,
 6: `Hi Team, T @Fred, brrs @Jaykee @Rei. The customer reached out requesting to have the funds reversed back to their Easybet account. The customer has already contacted OTT Support regarding this matter and agreed on the reversal fee of R11.50. Please advise, thank you.`,
 7: `Dear {{Name}},\n\nI hope you are well.\n\nThank you for patiently waiting. I'm pleased to inform you that we have received an update from the OTT Support team regarding your reversal request for R{{Amount}}. Rest assured, we will keep you updated throughout the process.\n\nPlease be informed that a reversal fee of R11.50 applies. Could you kindly confirm if you agree to this fee so we can proceed with your reversal request accordingly?\n\nOnce you confirm, we will process this immediately.\n\nPlease don’t worry, I’m here to assist you every step of the way. You’re welcome to reply to this email or reach our support team via Live Chat at https://easybet.co.za/page/Landing-Page.\n\nWe value your cooperation and thank you for choosing Easybet!`,
-8: `Withdrawal Reversal Fee Confirmation`
+8: `Withdrawal Reversal Fee Confirmation`,
+9: `Dear {{Name}},\n\nWe appreciate your patience while we checked this matter with OTT Support. We understand that this may be disappointing, and we sincerely apologize for any inconvenience.\n\nPlease note that OTT Support has confirmed that the voucher has already been redeemed. As a result, the funds can no longer be reversed or credited back to your Easybet account.\n\nFor your reference, the transaction details are provided below:\n\nDETAILSHERE\n\nWe understand that this is not the outcome you were hoping for, and we appreciate your understanding.\n\nShould you have any further questions or require assistance with anything else, please feel free to reply to this email or contact our support team via Live Chat at https://easybet.co.za/page/Landing-Page.\n\nWe appreciate your patience and thank you for choosing Easybet!`,
+
+10: `Hi team,\n\nI hope this email finds you well.\n\nCustomer reached out asking for a PIN resend. The details are provided below for your reference:\n\nDETAILSHERE\n\nYour assistance with this matter is greatly appreciated. Please let me know if any additional information is required.\n\nThank you for your support.`,
+
+11: `Hi team,\n\nThank you for your assistance.\n\nI look forward to receiving further confirmation on this matter.\n\nCheers!`,
+
+
+12: `Thank you so much for your support, Team.\n\nHave a great day ahead.`,
+
+
+13: `The PIN resend request for your R{{Amount}} withdrawal from {{Date}} has been submitted to your mobile number, {{Mobile number}}. Please allow up to 24 hours to receive the SMS and kindly make sure your phone line remains active with strong network coverage during this time.\n\nPlease be assured that your funds are protected while the PIN resend is being processed.\n\nPlease note that you can also follow up directly with OTT Support by emailing support@ott-mobile.com or calling +27 87 805 0688 for quicker updates. If there is anything else we can assist you with, please feel free to reply directly to this email thread. Have a wonderful day and stay safe!`
         };
 
         async function copyMessage(buttonElement, messageId) {

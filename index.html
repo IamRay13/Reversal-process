@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversal Process</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c2429;--muted:#5d7277;--bg:#e8eeed;--line:#d7e0df;--teal:#0b7a66;--mint:#d5f3e8;--amber:#ffe7ad;--amberink:#6e4a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-weight:600}
+button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #35b89a;outline-offset:2px}
+.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.app{max-width:1320px;margin:auto}
+header{background:radial-gradient(circle at 90% 0,#17695f,transparent 55%),var(--ink);color:#fff;border-radius:22px;padding:30px 34px}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.025em;font-weight:800}
+header p{color:#b5d0cc;margin-top:6px}
+main{display:grid;grid-template-columns:340px 1fr;gap:20px;margin-top:20px;align-items:start}
+aside{background:#fff;border-radius:18px;padding:24px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+h2{font-size:18px;font-weight:800}
+.sub{color:var(--muted);margin-bottom:16px}
+label{display:block;font-weight:700;font-size:13px;margin:13px 0 5px}
+.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f8faf9}
+textarea{resize:vertical}
+.money{display:flex;align-items:center;gap:8px;font-weight:700}
+#clear{width:100%;margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.bar input{flex:1;min-width:180px;background:#fff}
+.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
+h3{font-size:14px;margin:20px 0 8px}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--teal);box-shadow:0 8px 24px #0c242918}
+.open{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;border:0;padding:2px;background:none}
+.num{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:800}
+.title{display:block;font-weight:700}
+.meta{font-size:12px;color:var(--muted);font-weight:500}
+.meta.warn{color:#965f00}
+mark{border-radius:4px;padding:0 3px;background:var(--mint);color:inherit}
+mark.miss{background:var(--amber);color:var(--amberink)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+#pop{position:fixed;z-index:5;width:min(430px,90vw);max-height:300px;overflow:hidden;background:#fff;border:1px solid var(--teal);border-radius:14px;padding:16px;box-shadow:0 20px 50px #0c242940;pointer-events:none}
+#pop[hidden]{display:none}
+dialog{margin:auto;width:min(720px,94vw);max-height:92vh;border:0;border-radius:18px;padding:22px;color:var(--ink);box-shadow:0 30px 90px #0007}
+dialog::backdrop{background:#0c2429aa;backdrop-filter:blur(3px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.row .end{margin-left:auto}
+#editor{height:min(34vh,340px);margin-top:12px}
+#details{margin-top:14px;padding:14px;background:var(--bg);border-radius:12px}
+#details[hidden]{display:none}
+#details p{font-size:13px;color:var(--muted)}
+#dfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 10px}
+#dfields label{margin-top:10px}
+#dfields .field{background:#fff}
+#dfields .wide{grid-column:1/-1}
+#note{font-size:13px;color:var(--muted);margin-top:8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;z-index:9}
+#toast:empty{display:none}
+@media(max-width:860px){body{padding:12px}main{grid-template-columns:1fr}aside{position:static;max-height:none}}
+</style></head><body>
+<div class="app">
+<header><h1>Reversal process and customer email</h1><p>Fill in the details once, then check, edit and copy any message.</p></header>
+<main>
+<aside>
+<h2>Input details</h2><p class="sub">Enter the information used to populate the messages.</p>
+<label for="Amount">Amount</label><div class="money">R<input class="field" id="Amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+<label for="Name">Customer name</label><input class="field" id="Name" placeholder="Enter name" autocomplete="off">
+<label for="ID">Interaction ID</label><input class="field" id="ID" placeholder="Enter ID" autocomplete="off">
+<label for="Date">Date</label><input class="field" id="Date" type="date">
+<label for="Mobile">Mobile number</label><input class="field" id="Mobile" type="tel" placeholder="e.g. 082 123 4567" autocomplete="off">
+<label for="Details">Transaction details</label><textarea class="field" id="Details" rows="4" placeholder="Paste voucher or transaction details"></textarea>
+<button id="clear">Clear for next customer</button>
+</aside>
+<section>
+<h2>Live preview</h2><p class="sub">Hover to read. Click to edit.</p>
+<div class="bar"><input class="field" id="search" type="search" placeholder="Search messages" aria-label="Search messages"><span id="filters"></span></div>
+<div id="list"></div>
+</section></main></div>
+<div id="pop" class="text" hidden></div>
+<dialog id="dlg" aria-labelledby="dtitle">
+<h2 id="dtitle"></h2>
+<div class="row"><button id="tabMsg">This message</button><button id="tabTpl">Template</button><button class="end" id="close">Close</button></div>
+<div id="details"><strong>Input details</strong><p>Enter the information used to populate the messages.</p><div id="dfields"></div></div>
+<textarea class="field" id="editor" aria-label="Message text"></textarea>
+<p id="note"></p>
+<div class="row"><button id="reset"></button><button id="save">Save template</button><button class="primary end" id="copy">Copy</button></div>
+<div id="toastSlot"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const messages = {
+            1: `Hi team, T @Fred, brrs @Jaykee @Rei, I'd like to ask for assistance in crediting the funds back to the account of the customer please. Thank you.`,
+            2: `R{{Amount}} Successfully Credited back to Your Account`,
+            3: `Dear {{Name}},\n\nI hope you are well.\n\nThanks for patiently waiting and I'm pleased to inform you that the amount of R{{Amount}} has been successfully credited back to your Easybet account.\n\nIf you have any further questions or need assistance with anything else, please feel free to let us know. We’re here to support you and ensure everything runs smoothly for you.\n\nWe appreciate your patience while we worked on resolving this for you.\n\nPlease don’t worry, I’m here to assist you every step of the way. You’re welcome to reply to this email or reach our support team via Live Chat at https://easybet.co.za/page/Landing-Page.\n\nWe value your cooperation and thank you for choosing Easybet!`,
+            4: `Thanks T, email update sent to the customer. Interaction ID {{Interaction ID}}`,
+5: `Hi Team, T @Fred, brrs @Jaykee @Rei. The customer reached out requesting to have the funds reversed back to their Easybet account. The customer has already contacted OTT Support regarding this matter. Please advise, thank you.`,
+6: `Hi Team, T @Fred, brrs @Jaykee @Rei. The customer reached out requesting to have the funds reversed back to their Easybet account. The customer has already contacted OTT Support regarding this matter and agreed on the reversal fee of R11.50. Please advise, thank you.`,
+7: `Dear {{Name}},\n\nI hope you are well.\n\nThank you for patiently waiting. I'm pleased to inform you that we have received an update from the OTT Support team regarding your reversal request for R{{Amount}}. Rest assured, we will keep you updated throughout the process.\n\nPlease be informed that a reversal fee of R11.50 applies. Could you kindly confirm if you agree to this fee so we can proceed with your reversal request accordingly?\n\nOnce you confirm, we will process this immediately.\n\nPlease don’t worry, I’m here to assist you every step of the way. You’re welcome to reply to this email or reach our support team via Live Chat at https://easybet.co.za/page/Landing-Page.\n\nWe value your cooperation and thank you for choosing Easybet!`,
+8: `Withdrawal Reversal Fee Confirmation`,
+9: `Dear {{Name}},\n\nWe appreciate your patience while we checked this matter with OTT Support. We understand that this may be disappointing, and we sincerely apologize for any inconvenience.\n\nPlease note that OTT Support has confirmed that the voucher has already been redeemed. As a result, the funds can no longer be reversed or credited back to your Easybet account.\n\nFor your reference, the transaction details are provided below:\n\n{{Transaction details}}\n\nWe understand that this is not the outcome you were hoping for, and we appreciate your understanding.\n\nShould you have any further questions or require assistance with anything else, please feel free to reply to this email or contact our support team via Live Chat at https://easybet.co.za/page/Landing-Page.\n\nWe appreciate your patience and thank you for choosing Easybet!`,
+
+10: `Hi team,\n\nI hope this email finds you well.\n\nCustomer reached out asking for a PIN resend. The details are provided below for your reference:\n\n{{Transaction details}}\n\nYour assistance with this matter is greatly appreciated. Please let me know if any additional information is required.\n\nThank you for your support.`,
+
+11: `Hi team,\n\nThank you for your assistance.\n\nI look forward to receiving further confirmation on this matter.\n\nCheers!`,
+
+
+12: `Thank you so much for your support, Team.\n\nHave a great day ahead.`,
+
+
+13: `The PIN resend request for your R{{Amount}} withdrawal from {{Date}} has been submitted to your mobile number, {{Mobile number}}. Please allow up to 24 hours to receive the SMS and kindly make sure your phone line remains active with strong network coverage during this time.\n\nPlease be assured that your funds are protected while the PIN resend is being processed.\n\nPlease note that you can also follow up directly with OTT Support by emailing support@ott-mobile.com or calling +27 87 805 0688 for quicker updates. If there is anything else we can assist you with, please feel free to reply directly to this email thread. Have a wonderful day and stay safe!`
+        };
+const ITEMS=[
+[5,'Reversal request','Slack','Initial flag, without reversal fee'],
+[6,'Reversal request','Slack','Initial flag, reversal fee R11.50'],
+[7,'Reversal request','Email','Reversal fee confirmation to customer'],
+[8,'Reversal request','Subject','Withdrawal Reversal Fee Confirmation'],
+[1,'Funds credited','Slack','Assistance in crediting the funds'],
+[2,'Funds credited','Subject','Successfully credited back to your account'],
+[3,'Funds credited','Email','Tell the customer the funds were credited'],
+[4,'Funds credited','Slack','Thanks team, customer has been emailed'],
+[9,'Cannot reverse','Email','Funds already redeemed'],
+[10,'PIN resend','Email','OTT Support: PIN resend request'],
+[11,'PIN resend','Email','OTT Support: follow-up'],
+[12,'PIN resend','Email','Thank OTT Support'],
+[13,'PIN resend','Email','Customer update: PIN resend submitted']];
+const $=id=>document.getElementById(id);
+const KEYS={'Amount':'Amount','Name':'Name','Interaction ID':'ID','Date':'Date','Mobile number':'Mobile','Transaction details':'Details'};
+const STORE='reversal-templates-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(STORE))||{}}catch(e){}
+let drafts={},group='All',current,mode,armed=false,timer,hover;
+const tpl=id=>saved[id]??messages[id];
+function value(k){let v=$(KEYS[k]).value.trim();
+ if(k==='Amount')v=v.replace(/^R\s*/i,'');
+ if(k==='Date'&&v)v=new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ return v}
+const RX=/\{\{(Amount|Name|Interaction ID|Date|Mobile number|Transaction details)\}\}/g;
+const fill=s=>s.replace(RX,(m,k)=>value(k)||m);
+const snap=()=>Object.fromEntries(Object.keys(KEYS).map(k=>[k,value(k)]));
+// An edit stays valid while blanks get filled; changing a detail already written into it rebuilds the message.
+const draft=id=>{const d=drafts[id];return d&&Object.keys(KEYS).every(k=>!d.snap[k]||d.snap[k]===value(k))?fill(d.text):null};
+const output=id=>draft(id)??fill(tpl(id));
+const missing=text=>[...new Set([...text.matchAll(RX)].map(m=>m[1]))];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const rich=id=>draft(id)!==null?esc(draft(id)):esc(tpl(id)).replace(RX,(m,k)=>value(k)?`<mark>${esc(value(k))}</mark>`:`<mark class="miss">${m}</mark>`);
+function toast(t){const el=$('toast');($('dlg').open?$('toastSlot'):document.body).append(el);el.textContent=t;clearTimeout(timer);timer=setTimeout(()=>el.textContent='',2500)}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text)}catch(e){
+  const t=document.createElement('textarea');t.value=text;($('dlg').open?$('dlg'):document.body).append(t);t.select();
+  const ok=document.execCommand('copy');t.remove();if(!ok)return toast('Copy failed. Select the text and copy it manually.')}
+ toast('Copied')}
+function render(){
+ const q=$('search').value.toLowerCase();let html='',last='';
+ ITEMS.forEach(([id,g,type,title],i)=>{
+  if(group!=='All'&&g!==group)return;
+  if(!(title+' '+type+' '+output(id)).toLowerCase().includes(q))return;
+  if(g!==last){html+=`<h3>${g}</h3>`;last=g}
+  const m=missing(output(id));
+  const state=m.length?'Needs '+m.join(', ').toLowerCase():draft(id)!==null?'Edited for this customer':'Ready';
+  html+=`<div class="card" data-id="${id}"><button class="open"><span class="num">${i+1}</span><span><span class="title">${title}</span><span class="meta ${m.length?'warn':''}">${type}. ${state}</span></span></button><button class="quick" aria-label="Copy ${title}">Copy</button></div>`});
+ $('list').innerHTML=html||'<p class="sub">No messages match. Clear the search or choose All.</p>';
+ $('filters').innerHTML=['All',...new Set(ITEMS.map(x=>x[1]))].map(g=>`<button aria-pressed="${g===group}">${g}</button>`).join(' ')}
+function showPop(card){const p=$('pop');p.innerHTML=rich(+card.dataset.id);p.hidden=false;
+ const r=card.getBoundingClientRect(),h=p.offsetHeight;
+ p.style.left=Math.max(8,r.right-p.offsetWidth-90)+'px';
+ p.style.top=Math.max(8,r.bottom+h+8<innerHeight?r.bottom+6:r.top-h-6)+'px'}
+const hidePop=()=>{clearTimeout(hover);$('pop').hidden=true};
+function setMode(m){mode=m;armed=false;const t=m==='tpl';
+ $('editor').value=t?tpl(current):output(current);
+ $('details').hidden=t;Object.values(KEYS).forEach(k=>$('d_'+k).value=$(k).value);
+ $('tabMsg').className=t?'':'primary';$('tabTpl').className=t?'primary':'';
+ $('save').hidden=!t;$('copy').hidden=t;$('reset').textContent=t?'Restore original template':'Undo my edits';
+ $('note').textContent=t?'Used for every customer. Keep placeholders such as {{Name}} and never type real customer data here.':'Edits apply to this customer only, while the input details stay the same.';
+ check()}
+function check(){const m=missing($('editor').value);$('copy').textContent='Copy';armed=false;
+ if(mode==='msg'&&m.length)$('note').textContent='Still to fill: '+m.join(', ')+'.'}
+function open(id){hidePop();current=id;$('dtitle').textContent=ITEMS.find(x=>x[0]===id)[3];$('dlg').showModal();setMode('msg')}
+$('list').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const id=+c.dataset.id;
+ if(e.target.closest('.quick')&&!missing(output(id)).length){hidePop();copy(output(id))}else open(id)});
+$('list').addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(!c||c.contains(e.relatedTarget)||!matchMedia('(hover:hover)').matches)return;hidePop();hover=setTimeout(()=>showPop(c),200)});
+$('list').addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))hidePop()});
+$('list').addEventListener('focusin',e=>{if(e.target.matches('.open:focus-visible'))showPop(e.target.closest('.card'))});
+$('list').addEventListener('focusout',hidePop);addEventListener('scroll',hidePop,true);
+$('filters').onclick=e=>{if(e.target.tagName==='BUTTON'){group=e.target.textContent;render()}};
+document.querySelector('main').addEventListener('input',render);
+$('editor').oninput=()=>{if(mode==='msg')drafts[current]={text:$('editor').value,snap:snap()};check();render()};
+Object.values(KEYS).forEach(k=>{
+ const main=$(k),field=main.cloneNode(),label=document.createElement('label'),box=document.createElement('div');
+ field.id=label.htmlFor='d_'+k;label.textContent=document.querySelector(`label[for="${k}"]`).textContent+(k==='Amount'?' (R)':'');
+ if(k==='Details')box.className='wide';
+ box.append(label,field);$('dfields').append(box);
+ field.oninput=()=>{main.value=field.value;setMode('msg');
+  if(drafts[current]&&draft(current)===null)$('note').textContent='A detail in your edited text changed, so the message was rebuilt. Change it back to recover your edit.';
+  render()}});
+$('tabMsg').onclick=()=>setMode('msg');
+$('tabTpl').onclick=()=>setMode('tpl');
+$('close').onclick=()=>$('dlg').close();
+function persist(ok){try{localStorage.setItem(STORE,JSON.stringify(saved));toast(ok)}catch(e){toast('This browser blocked saving. The change lasts until you close the page.')}}
+$('save').onclick=()=>{const v=$('editor').value;if(!v.trim())return toast('A template cannot be empty.');saved[current]=v;delete drafts[current];persist('Template saved');render()};
+$('reset').onclick=()=>{delete drafts[current];if(mode==='tpl'){delete saved[current];persist('Original template restored')}setMode(mode);render()};
+$('copy').onclick=()=>{if(missing($('editor').value).length&&!armed){armed=true;$('copy').textContent='Copy with blanks';return}copy($('editor').value)};
+$('dlg').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&mode==='msg')$('copy').click()};
+let sure;
+$('clear').onclick=()=>{const b=$('clear');if(!sure){b.textContent='Click again to clear';sure=setTimeout(()=>{sure=0;b.textContent='Clear for next customer'},3000);return}
+ clearTimeout(sure);sure=0;b.textContent='Clear for next customer';Object.values(KEYS).forEach(k=>$(k).value='');drafts={};render();$('Amount').focus()};
+render();
+</script></body></html>
